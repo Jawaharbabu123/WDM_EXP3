@@ -1,5 +1,9 @@
 ### EX3 Implementation of GSP Algorithm In Python
-### DATE: 
+### DATE: 21/08/2026
+### NAME: S RAMYA
+### REG NO.: 212224040268
+
+
 ### AIM: To implement GSP Algorithm In Python.
 ### Description:
 The Generalized Sequential Pattern (GSP) algorithm is a data mining technique used for discovering frequent patterns within a sequence database. It operates by identifying sequences that frequently occur together. GSP works by employing a depth-first search strategy to explore and extract frequent patterns efficiently.
@@ -36,72 +40,134 @@ for each wear category.</p>
 <p align="justify">
 8. Visulaize the sequence patterns using matplotlib.
 </p>
-### Program:
+
+### Program
 
 ```python
 from collections import defaultdict
-from itertools import combinations
-# Function to generate candidate k-item sequences
-def generate_candidates(dataset, k):
+import matplotlib.pyplot as plt
 
 
-    /WRITE YOUR CODE HERE/
+def is_subsequence(candidate, sequence):
+    i = 0
+    for item in sequence:
+        if i < len(candidate) and item == candidate[i]:
+            i += 1
+    return i == len(candidate)
 
 
-#Function to perform GSP algorithm
-def gsp(dataset, min_support):
+def generate_L1(database, min_support):
+    counts = defaultdict(int)
+    for seq in database:
+        for item in set(seq):
+            counts[(item,)] += 1
+    return {k: v for k, v in counts.items() if v >= min_support}
 
 
-  /WRITE YOUR CODE HERE/
+
+def generate_candidates(prev_patterns):
+    candidates = set()
+    prev = list(prev_patterns.keys())
+
+    for i in range(len(prev)):
+        for j in range(len(prev)):
+            if prev[i][1:] == prev[j][:-1]:
+                candidates.add(prev[i] + (prev[j][-1],))
+
+    return candidates
 
 
-#Example dataset for each category
+def count_support(database, candidates, min_support):
+    support = defaultdict(int)
+
+    for c in candidates:
+        for seq in database:
+            if is_subsequence(c, seq):
+                support[c] += 1
+
+    return {k: v for k, v in support.items() if v >= min_support}
+
+
+
+def gsp(database, min_support):
+    frequent_patterns = {}
+
+    L = generate_L1(database, min_support)
+    frequent_patterns.update(L)
+
+    while L:
+        candidates = generate_candidates(L)
+        L = count_support(database, candidates, min_support)
+
+        if not L:
+            break
+
+        frequent_patterns.update(L)
+
+    return frequent_patterns
+
+
+# Example dataset for each category
 top_wear_data = [
- ["blouse", "t-shirt", "tank_top"],
- ["hoodie", "sweater", "top"],["hoodie"],["hoodie","sweater"]
- #Add more sequences for top wear
+    ["blouse", "t-shirt", "tank_top"],
+    ["hoodie", "sweater", "top"],
+    ["hoodie"],
+    ["hoodie", "sweater"]
 ]
+
 bottom_wear_data = [
- ["jeans", "trousers", "shorts"],
- ["leggings", "skirt", "chinos"],
- # Add more sequences for bottom wear
+    ["jeans", "trousers", "shorts"],
+    ["jeans", "trousers"],
+    ["jeans"],
+    ["jeans", "trousers"]
 ]
+
 party_wear_data = [
- ["cocktail_dress", "evening_gown", "blazer"],
- ["party_dress", "formal_dress", "suit"],
- ["party_dress", "formal_dress", "suit"],
- ["party_dress", "formal_dress", "suit"],
- ["party_dress", "formal_dress", "suit"],
- ["party_dress"],["party_dress"],
- # Add more sequences for party wear
+    ["cocktail_dress", "evening_gown", "blazer"],
+    ["party_dress", "formal_dress", "suit"],
+    ["party_dress", "formal_dress", "suit"],
+    ["party_dress", "formal_dress", "suit"],
+    ["party_dress", "formal_dress", "suit"],
+    ["party_dress"],
+    ["party_dress"]
 ]
-#Minimum support threshold
+
+
 min_support = 2
-#Perform GSP algorithm for each category
+
+
 top_wear_result = gsp(top_wear_data, min_support)
 bottom_wear_result = gsp(bottom_wear_data, min_support)
 party_wear_result = gsp(party_wear_data, min_support)
-#Output the frequent sequential patterns for each category
+
+
 print("Frequent Sequential Patterns - Top Wear:")
 if top_wear_result:
- for pattern, support in top_wear_result.items():
- print(f"Pattern: {pattern}, Support: {support}")
+    for pattern, support in sorted(top_wear_result.items()):
+        print(f"Pattern: {pattern}, Support: {support}")
 else:
- print("No frequent sequential patterns found in Top Wear.")
+    print("No frequent sequential patterns found in Top Wear.")
+
 print("\nFrequent Sequential Patterns - Bottom Wear:")
 if bottom_wear_result:
- for pattern, support in bottom_wear_result.items():
- print(f"Pattern: {pattern}, Support: {support}")
+    for pattern, support in sorted(bottom_wear_result.items()):
+        print(f"Pattern: {pattern}, Support: {support}")
 else:
- print("No frequent sequential patterns found in Bottom Wear.")
+    print("No frequent sequential patterns found in Bottom Wear.")
+
 print("\nFrequent Sequential Patterns - Party Wear:")
 if party_wear_result:
- for pattern, support in party_wear_result.items():
- print(f"Pattern: {pattern}, Support: {support}")
+    for pattern, support in sorted(party_wear_result.items()):
+        print(f"Pattern: {pattern}, Support: {support}")
 else:
- print("No frequent sequential patterns found in Party Wear.")
+    print("No frequent sequential patterns found in Party Wear.")
+
+
+
 ```
 ### Output:
+<img width="1918" height="1100" alt="image" src="https://github.com/user-attachments/assets/4e31abde-17ec-4e3b-84c8-d407c8c54cc3" />
+
 
 ### Visualization:
 ```python
@@ -130,6 +196,10 @@ visualize_patterns_line(bottom_wear_result, 'Bottom Wear')
 visualize_patterns_line(party_wear_result, 'Party Wear')
 ```
 ### Output:
-
+<img width="1652" height="510" alt="image" src="https://github.com/user-attachments/assets/9c59a622-738b-45e2-b9a6-8e84819d32d3" />
+<img width="1650" height="506" alt="image" src="https://github.com/user-attachments/assets/f0e20ee6-82b2-4f13-87dc-38dd5c93077a" />
+<img width="1659" height="516" alt="image" src="https://github.com/user-attachments/assets/bd4e1f40-17b2-42fe-8605-cc2a3edeb929" />
 
 ### Result:
+
+The Generalized Sequential Pattern (GSP) algorithm was successfully implemented in Python and tested on a sample sequence database.
