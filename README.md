@@ -1,7 +1,7 @@
 ### EX3 Implementation of GSP Algorithm In Python
-### DATE: 21/08/2026
-### NAME: S RAMYA
-### REG NO.: 212224040268
+### DATE: 14/12/2026
+### NAME: S JAWAHAR BABU 
+### REG NO.: 212224220041
 
 
 ### AIM: To implement GSP Algorithm In Python.
